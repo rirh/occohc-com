@@ -1,3 +1,5 @@
+import { Footer } from '@/components/footer';
+import { Header } from '@/components/header';
 import { Providers } from '@/components/providers';
 import type { Metadata } from 'next';
 import { Inter, Poppins } from 'next/font/google';
@@ -18,7 +20,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'INPUSLIN - Premium Baby Strollers | Focus on Safety for 100 Years',
+  title: 'INPUSLIN',
   description:
     "Discover INPUSLIN's premium baby strollers designed with 100 years of expertise. Shop convertible, travel, and lightweight strollers with superior safety standards and modern design.",
   keywords:
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'INPUSLIN' }],
   creator: 'INPUSLIN',
   publisher: 'INPUSLIN',
-  metadataBase: new URL('https://inpuslin.com'),
+  metadataBase: new URL('https://nunnfn.com'),
   alternates: {
     canonical: '/',
   },
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     title: 'INPUSLIN - Premium Baby Strollers | Focus on Safety for 100 Years',
     description:
       "Discover INPUSLIN's premium baby strollers designed with 100 years of expertise. Shop convertible, travel, and lightweight strollers with superior safety standards.",
-    url: 'https://inpuslin.com',
+    url: 'https://nunnfn.com',
     siteName: 'INPUSLIN',
     images: [
       {
@@ -113,8 +115,8 @@ export default function RootLayout({
               name: 'INPUSLIN',
               description:
                 'Premium baby strollers designed for modern families',
-              url: 'https://inpuslin.com',
-              logo: 'https://inpuslin.com/logo.png',
+              url: 'https://nunnfn.com',
+              logo: 'https://nunnfn.com/logo.png',
               sameAs: [
                 'https://facebook.com/inpuslin',
                 'https://instagram.com/inpuslin',
@@ -128,7 +130,7 @@ export default function RootLayout({
             }),
           }}
         />
-        {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
+        { }
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -147,7 +149,11 @@ export default function RootLayout({
         className={`${inter.className} font-sans antialiased`}
         suppressHydrationWarning
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          <Header />
+          <div className="container mx-auto">{children}</div>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
