@@ -22,6 +22,7 @@ export const products: Product[] = [
     featured: true,
     rating: 4.6,
     reviewCount: 63,
+    salesCount: 1250,
     weight: '20-30 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -59,6 +60,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.7,
     reviewCount: 76,
+    salesCount: 980,
     weight: '15-25 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -94,6 +96,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.8,
     reviewCount: 89,
+    salesCount: 1580,
     weight: '15-25 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -119,6 +122,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.9,
     reviewCount: 102,
+    salesCount: 2150,
     weight: '15-25 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -150,6 +154,7 @@ export const products: Product[] = [
     featured: false,
     rating: 5.0,
     reviewCount: 115,
+    salesCount: 750,
     weight: '20-30 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -186,6 +191,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.5,
     reviewCount: 128,
+    salesCount: 850,
     weight: '15-25 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -217,6 +223,7 @@ export const products: Product[] = [
     featured: true,
     rating: 4.6,
     reviewCount: 141,
+    salesCount: 1850,
     weight: '20-30 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -247,6 +254,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.7,
     reviewCount: 154,
+    salesCount: 920,
     weight: '20-30 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -284,6 +292,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.8,
     reviewCount: 167,
+    salesCount: 1320,
     weight: '15-25 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -321,6 +330,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.9,
     reviewCount: 180,
+    salesCount: 2250,
     weight: '15-25 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -352,6 +362,7 @@ export const products: Product[] = [
     featured: true,
     rating: 5.0,
     reviewCount: 193,
+    salesCount: 1680,
     weight: '20-30 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -377,6 +388,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.5,
     reviewCount: 206,
+    salesCount: 1120,
     weight: '20-30 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',
@@ -408,6 +420,7 @@ export const products: Product[] = [
     featured: false,
     rating: 4.6,
     reviewCount: 219,
+    salesCount: 1450,
     weight: '20-30 lbs',
     dimensions: {
       folded: '24" x 18" x 8"',

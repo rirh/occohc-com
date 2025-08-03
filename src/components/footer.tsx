@@ -37,7 +37,7 @@ export function Footer() {
 
   return (
     <footer className="border-t bg-muted/30">
-      <div className="container mx-auto py-12 md:py-16">
+      <div className="container mx-auto py-12 md:py-16 px-4 md:px-0">
         <div className="grid gap-8 lg:grid-cols-4">
           {/* Company Info */}
           <div className="lg:col-span-1">

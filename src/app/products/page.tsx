@@ -113,7 +113,7 @@ export default function ProductsPage() {
   };
 
   const FilterSection = () => (
-    <div className="space-y-6">
+    <div className="space-y-6 ">
       {/* Categories */}
       <div>
         <h3 className="font-semibold mb-3">Categories</h3>
@@ -243,7 +243,7 @@ export default function ProductsPage() {
                 )}
               </div>
               <p className="text-xs text-muted-foreground">
-                {product.ageRange}
+                {product.ageRange} • {product.salesCount.toLocaleString()} sold
               </p>
             </div>
             <Button size="sm" asChild>
@@ -256,7 +256,7 @@ export default function ProductsPage() {
   );
 
   return (
-    <div className="container py-8">
+    <div className="container py-8 px-4 md:px-0">
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight">All Products</h1>

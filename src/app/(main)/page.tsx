@@ -26,9 +26,9 @@ export default function HomePage() {
   const { hero, features, testimonials } = siteConfig;
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col px-4 md:px-0">
       {/* Hero Section */}
-      <section className="relative w-full overflow-hidden py-12 md:py-24 lg:py-32">
+      <section className="relative w-full overflow-hidden py-12  md:py-24 lg:py-32">
         <div className="container relative">
           <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col justify-center space-y-6">
@@ -139,7 +139,8 @@ export default function HomePage() {
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        {product.ageRange}
+                        {product.ageRange} •{' '}
+                        {product.salesCount.toLocaleString()} sold
                       </p>
                     </div>
                     <Button size="sm" asChild className="group">
@@ -251,7 +252,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-12 md:py-24">
+      <section className="py-12  md:px-0 md:py-24">
         <div className="container">
           <div className="text-center space-y-4 mb-12">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
@@ -310,7 +311,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-primary py-12 md:py-24">
+      <section className="bg-primary py-12 md:py-24 px-4 md:px-0">
         <div className="container text-center text-primary-foreground">
           <div className="space-y-4">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">

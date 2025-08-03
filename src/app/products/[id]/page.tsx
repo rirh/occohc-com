@@ -36,21 +36,20 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { useState } from 'react';
+import { use, useState } from 'react';
 
-interface ProductPageProps {
-  params: {
-    id: string;
-  };
-}
-
-export default function ProductPage({ params }: ProductPageProps) {
+export default function ProductPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = use(params);
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  const product = products.find((p) => p.id === parseInt(params.id));
+  const product = products.find((p) => p.id === parseInt(id));
 
   if (!product) {
     notFound();
@@ -79,7 +78,7 @@ export default function ProductPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="container py-8">
+    <div className="container py-8 px-4 md:px-0">
       {/* Breadcrumb */}
       <nav className="mb-8">
         <div className="flex items-center space-x-2 text-sm text-muted-foreground">
@@ -171,6 +170,10 @@ export default function ProductPage({ params }: ProductPageProps) {
               <span className="text-sm text-muted-foreground">
                 ({product.reviewCount} reviews)
               </span>
+              <span className="text-sm text-muted-foreground">•</span>
+              <span className="text-sm font-medium text-green-600">
+                {product.salesCount.toLocaleString()} sold
+              </span>
             </div>
           </div>
 
@@ -192,6 +195,22 @@ export default function ProductPage({ params }: ProductPageProps) {
             <p className="text-sm text-muted-foreground">
               Age Range: {product.ageRange} • Weight: {product.weight}
             </p>
+            <div className="flex items-center space-x-4 text-sm">
+              <div className="flex items-center space-x-1">
+                <ShoppingCart className="h-4 w-4 text-muted-foreground" />
+                <span className="font-medium">
+                  {product.salesCount.toLocaleString()}
+                </span>
+                <span className="text-muted-foreground">sold</span>
+              </div>
+              <div className="flex items-center space-x-1">
+                <Star className="h-4 w-4 text-yellow-500" />
+                <span className="font-medium">{product.rating}</span>
+                <span className="text-muted-foreground">
+                  ({product.reviewCount} reviews)
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Stock Status */}
@@ -437,8 +456,31 @@ export default function ProductPage({ params }: ProductPageProps) {
                   </div>
                   <div className="flex-1">
                     {[5, 4, 3, 2, 1].map((rating) => {
-                      const count = Math.floor(Math.random() * 20) + 1;
-                      const percentage = (count / product.reviewCount) * 100;
+                      // More realistic distribution based on product rating
+                      let count;
+                      const totalReviews = product.reviewCount;
+
+                      if (product.rating >= 4.5) {
+                        // High-rated product distribution
+                        const distribution = [0.6, 0.25, 0.1, 0.03, 0.02];
+                        count = Math.floor(
+                          totalReviews * distribution[5 - rating],
+                        );
+                      } else if (product.rating >= 4.0) {
+                        // Good-rated product distribution
+                        const distribution = [0.45, 0.35, 0.15, 0.03, 0.02];
+                        count = Math.floor(
+                          totalReviews * distribution[5 - rating],
+                        );
+                      } else {
+                        // Average-rated product distribution
+                        const distribution = [0.3, 0.3, 0.25, 0.1, 0.05];
+                        count = Math.floor(
+                          totalReviews * distribution[5 - rating],
+                        );
+                      }
+
+                      const percentage = (count / totalReviews) * 100;
                       return (
                         <div
                           key={rating}
@@ -465,34 +507,92 @@ export default function ProductPage({ params }: ProductPageProps) {
 
                 {/* Sample Reviews */}
                 <div className="space-y-4">
-                  {[1, 2, 3].map((_, index) => (
-                    <div key={index} className="border rounded-lg p-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center space-x-2">
-                          <div className="font-medium">Verified Customer</div>
-                          <Badge variant="outline" className="text-xs">
-                            Verified Purchase
-                          </Badge>
-                        </div>
-                        <div className="flex items-center">
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`h-3 w-3 ${
-                                i < 5
-                                  ? 'fill-current text-yellow-500'
-                                  : 'text-muted-foreground'
-                              }`}
-                            />
-                          ))}
-                        </div>
+                  <div className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <div className="font-medium">Sarah M.</div>
+                        <Badge variant="outline" className="text-xs">
+                          Verified Purchase
+                        </Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">
-                        Great product! Very satisfied with the quality and
-                        features. Would definitely recommend to other parents.
-                      </p>
+                      <div className="flex items-center">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className="h-3 w-3 fill-current text-yellow-500"
+                          />
+                        ))}
+                      </div>
                     </div>
-                  ))}
+                    <p className="text-sm text-muted-foreground mb-2">
+                      Absolutely love this stroller! Easy to fold, lightweight
+                      yet sturdy. My baby seems very comfortable in it. The
+                      storage basket is spacious and the maneuverability is
+                      excellent. Highly recommend!
+                    </p>
+                    <div className="text-xs text-muted-foreground">
+                      Purchased 2 months ago • Color: Gray
+                    </div>
+                  </div>
+
+                  <div className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <div className="font-medium">Mike R.</div>
+                        <Badge variant="outline" className="text-xs">
+                          Verified Purchase
+                        </Badge>
+                      </div>
+                      <div className="flex items-center">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`h-3 w-3 ${
+                              i < 4
+                                ? 'fill-current text-yellow-500'
+                                : 'text-muted-foreground'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-2">
+                      Great build quality and the safety features give me peace
+                      of mind. The only minor issue is that it&apos;s a bit
+                      heavy when fully loaded, but overall very satisfied with
+                      this purchase.
+                    </p>
+                    <div className="text-xs text-muted-foreground">
+                      Purchased 1 month ago • Color: Black
+                    </div>
+                  </div>
+
+                  <div className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <div className="font-medium">Jennifer L.</div>
+                        <Badge variant="outline" className="text-xs">
+                          Verified Purchase
+                        </Badge>
+                      </div>
+                      <div className="flex items-center">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className="h-3 w-3 fill-current text-yellow-500"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-2">
+                      Perfect for our daily walks and travels. The compact fold
+                      makes it easy to fit in our car trunk. The adjustable
+                      features grow with our baby. Excellent value for money!
+                    </p>
+                    <div className="text-xs text-muted-foreground">
+                      Purchased 3 weeks ago • Color: Navy
+                    </div>
+                  </div>
                 </div>
               </div>
             </CardContent>

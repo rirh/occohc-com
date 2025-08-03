@@ -20,7 +20,7 @@ const { contact } = siteConfig;
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen px-4 md:px-0">
       {/* Hero Section */}
       <section className="py-12 md:py-24 bg-gradient-to-b from-muted/50 to-background">
         <div className="container">

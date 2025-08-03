@@ -19,7 +19,7 @@ const { aboutUs } = siteConfig;
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
+    <div className=" container mx-auto px-4 box-border">
       {/* Hero Section */}
       <section className="py-12 md:py-24 bg-gradient-to-b from-muted/50 to-background">
         <div className="container">

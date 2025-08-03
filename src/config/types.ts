@@ -108,6 +108,7 @@ export interface Product {
   featured: boolean;
   rating: number;
   reviewCount: number;
+  salesCount: number;
   weight: string;
   dimensions: {
     folded: string;
