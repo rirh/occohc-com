@@ -1,16 +1,26 @@
+'use client';
+
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from 'sonner';
 
+import { AuthProvider } from './auth';
+import { CartProvider } from './cart';
 import { QueryProvider } from './query';
 import { ThemeProvider } from './theme';
 
-export function Providers({ children }: React.PropsWithChildren) {
+export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <QueryProvider>
-      <ThemeProvider>
-        <TooltipProvider>{children}</TooltipProvider>
-        <Toaster position="top-right" richColors />
-      </ThemeProvider>
-    </QueryProvider>
+    <ThemeProvider>
+      <QueryProvider>
+        <AuthProvider>
+          <CartProvider>
+            <TooltipProvider>
+              {children}
+              <Toaster />
+            </TooltipProvider>
+          </CartProvider>
+        </AuthProvider>
+      </QueryProvider>
+    </ThemeProvider>
   );
 }

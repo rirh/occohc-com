@@ -77,19 +77,19 @@ export const siteConfig: SiteConfig = {
         items: [
           {
             label: '2-in-1 Convertible Strollers',
-            href: '/products/convertible',
+            href: '/products/1',
           },
           {
             label: '3-in-1 All-in-One Strollers',
-            href: '/products/3-in-1',
+            href: '/products/2',
           },
           {
             label: 'Lightweight Travel Strollers',
-            href: '/products/travel',
+            href: '/products/3',
           },
           {
             label: 'Umbrella Strollers',
-            href: '/products/umbrella',
+            href: '/products/4',
           },
         ],
       },
@@ -125,14 +125,6 @@ export const siteConfig: SiteConfig = {
             label: 'Safety Certifications',
             href: '/safety',
           },
-          {
-            label: 'News & Updates',
-            href: '/news',
-          },
-          {
-            label: 'Careers',
-            href: '/careers',
-          },
         ],
       },
       legal: {
@@ -163,22 +155,22 @@ export const siteConfig: SiteConfig = {
         {
           name: 'Facebook',
           icon: 'facebook',
-          url: 'https://facebook.com/inpuslin',
+          url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
         },
         {
           name: 'Instagram',
           icon: 'instagram',
-          url: 'https://instagram.com/inpuslin',
+          url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
         },
         {
           name: 'Twitter',
           icon: 'twitter',
-          url: 'https://twitter.com/inpuslin',
+          url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
         },
         {
           name: 'YouTube',
           icon: 'youtube',
-          url: 'https://youtube.com/inpuslin',
+          url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
         },
       ],
     },
@@ -197,7 +189,8 @@ export const siteConfig: SiteConfig = {
       placeholder: 'Enter your email address',
       buttonText: 'Subscribe',
     },
-    copyright: '© 2025 INPUSLIN. All rights reserved.',
+    copyright:
+      '@ 2025 INPUSLIN. The trademarks INPUSLIN and the INPUSLIN design are registered with the Us Patent and Trademark Office. All Rights Reserved.',
     certifications: [
       {
         name: 'JPMA Certified',

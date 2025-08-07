@@ -1,5 +1,6 @@
 'use client';
 
+import { AddToCartButton } from '@/components/cart/add-to-cart-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -25,8 +26,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
-  Minus,
-  Plus,
   RotateCcw,
   Share2,
   Shield,
@@ -46,7 +45,6 @@ export default function ProductPage({
   const { id } = use(params);
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState('');
-  const [quantity, setQuantity] = useState(1);
   const [isWishlisted, setIsWishlisted] = useState(false);
 
   const product = products.find((p) => p.id === parseInt(id));
@@ -59,20 +57,10 @@ export default function ProductPage({
     .filter((p) => p.id !== product.id && p.type === product.type)
     .slice(0, 4);
 
-  const handleAddToCart = () => {
-    // Handle add to cart logic
-    console.log('Added to cart:', {
-      product: product.id,
-      quantity,
-      color: selectedColor,
-    });
-  };
-
   const handleBuyNow = () => {
-    // Handle buy now logic
+    // Handle buy now logic - could redirect to checkout
     console.log('Buy now:', {
       product: product.id,
-      quantity,
       color: selectedColor,
     });
   };
@@ -241,35 +229,14 @@ export default function ProductPage({
             </div>
           )}
 
-          {/* Quantity */}
-          <div className="space-y-3">
-            <Label className="text-sm font-medium">Quantity</Label>
-            <div className="flex items-center space-x-2">
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                disabled={quantity <= 1}
-              >
-                <Minus className="h-4 w-4" />
-              </Button>
-              <span className="w-12 text-center font-medium">{quantity}</span>
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={() => setQuantity(quantity + 1)}
-              >
-                <Plus className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-
           {/* Action Buttons */}
           <div className="space-y-3">
-            <Button onClick={handleAddToCart} className="w-full" size="lg">
-              <ShoppingCart className="mr-2 h-4 w-4" />
-              Add to Cart
-            </Button>
+            <AddToCartButton
+              productId={product.id.toString()}
+              size="lg"
+              className="w-full"
+              showQuantitySelector={true}
+            />
             <Button
               onClick={handleBuyNow}
               variant="outline"
