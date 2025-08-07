@@ -160,9 +160,15 @@ export function Footer() {
             <div className="mt-6">
               <h4 className="text-sm font-semibold">{footer.contact.title}</h4>
               <div className="mt-3 space-y-2">
+                <div className="text-sm font-medium text-foreground">
+                  {footer.contact.company}
+                </div>
                 <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                   <Mail className="h-4 w-4" />
-                  <span>{footer.contact.email}</span>
+                  <div>
+                    <div>Order: {footer.contact.email}</div>
+                    <div>Support: {footer.contact.supportEmail}</div>
+                  </div>
                 </div>
                 <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                   <Phone className="h-4 w-4" />
@@ -172,6 +178,18 @@ export function Footer() {
                   <MapPin className="h-4 w-4" />
                   <span>{footer.contact.address}</span>
                 </div>
+                {footer.contact.amazonStore && (
+                  <div className="mt-2">
+                    <Link
+                      href={footer.contact.amazonStore}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-primary hover:underline"
+                    >
+                      Visit our Amazon Store →
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
           </div>

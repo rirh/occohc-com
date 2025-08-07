@@ -79,9 +79,12 @@ export interface FooterConfig {
   };
   contact: {
     title: string;
+    company: string;
     email: string;
+    supportEmail: string;
     phone: string;
     address: string;
+    amazonStore?: string;
   };
   newsletter: {
     title: string;
@@ -183,6 +186,13 @@ export interface ContactConfig {
     headquarters: ContactInfo;
     phone: ContactInfo;
     email: ContactInfo;
+    support: ContactInfo;
+    store: {
+      title: string;
+      url: string;
+      description: string;
+      icon: string;
+    };
   };
   form: {
     title: string;

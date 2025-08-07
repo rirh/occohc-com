@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { siteConfig } from '@/config/site';
 import {
   Clock,
+  ExternalLink,
   Globe,
   Mail,
   MapPin,
@@ -102,13 +103,71 @@ export default function ContactPage() {
                 <p className="text-sm text-muted-foreground mt-1">
                   {contact.info.email.response}
                 </p>
-                <Button variant="outline" size="sm" className="mt-3">
-                  <Mail className="h-4 w-4 mr-2" />
-                  Send Email
+                <Button variant="outline" size="sm" className="mt-3" asChild>
+                  <a href={`mailto:${contact.info.email.address}`}>
+                    <Mail className="h-4 w-4 mr-2" />
+                    Send Email
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <div className="flex items-center space-x-3">
+                  <div className="h-10 w-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                    <Mail className="h-5 w-5 text-primary" />
+                  </div>
+                  <CardTitle>{contact.info?.support.title}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="font-semibold text-lg">
+                  {contact.info.support.address}
+                </p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {contact.info.support.response}
+                </p>
+                <Button variant="outline" size="sm" className="mt-3" asChild>
+                  <a href={`mailto:${contact.info.support.address}`}>
+                    <Mail className="h-4 w-4 mr-2" />
+                    Send Email
+                  </a>
                 </Button>
               </CardContent>
             </Card>
           </div>
+
+          {/* Amazon Store Link */}
+          {contact.info.store && (
+            <div className="mt-8 text-center">
+              <Card className="max-w-md mx-auto">
+                <CardHeader>
+                  <div className="flex items-center justify-center space-x-3">
+                    <div className="h-10 w-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                      <ExternalLink className="h-5 w-5 text-primary" />
+                    </div>
+                    <CardTitle>{contact.info.store.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {contact.info.store.description}
+                  </p>
+                  <Button asChild>
+                    <a
+                      href={contact.info.store.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      Visit Amazon Store
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </div>
       </section>
 
@@ -313,7 +372,7 @@ export default function ContactPage() {
       </section>
 
       {/* Additional Support */}
-      <section className="py-16 bg-muted/30">
+      {/* <section className="py-16 bg-muted/30">
         <div className="container">
           <div className="text-center space-y-6 max-w-2xl mx-auto">
             <h2 className="text-3xl font-bold">Need Immediate Assistance?</h2>
@@ -333,7 +392,7 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

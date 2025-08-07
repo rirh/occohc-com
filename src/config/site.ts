@@ -184,9 +184,12 @@ export const siteConfig: SiteConfig = {
     },
     contact: {
       title: 'Contact Info',
-      email: 'support@inpuslin.com',
-      phone: '+1-800-INPUSLIN',
-      address: 'California, USA',
+      company: 'CORELIFT INC',
+      email: 'qishengchen11@gmail.com',
+      supportEmail: 'lxqvrhmdex3951@outlook.com',
+      phone: '+1 (209) 717-7456',
+      address: '1416 Salem Ct, College Station, TX 77845, United States',
+      amazonStore: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
     },
     newsletter: {
       title: 'Subscribe to Our Newsletter',
@@ -283,20 +286,32 @@ export const siteConfig: SiteConfig = {
     info: {
       headquarters: {
         title: 'Headquarters',
-        address: 'California, USA',
+        address: '1416 Salem Ct, College Station, TX 77845, United States',
         icon: 'map-pin',
       },
       phone: {
         title: 'Customer Service',
-        number: '+1-800-INPUSLIN',
+        number: '+1 (209) 717-7456',
         hours: 'Monday - Friday 9:00 AM - 6:00 PM',
         icon: 'phone',
       },
       email: {
-        title: 'Email Address',
-        address: 'support@inpuslin.com',
+        title: 'Order Inquiries',
+        address: 'qishengchen11@gmail.com',
         response: 'Response within 24 hours',
         icon: 'mail',
+      },
+      support: {
+        title: 'Customer Support',
+        address: 'lxqvrhmdex3951@outlook.com',
+        response: 'Response within 24 hours',
+        icon: 'mail',
+      },
+      store: {
+        title: 'Amazon Store',
+        url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
+        description: 'Visit our official Amazon store',
+        icon: 'external-link',
       },
     },
     form: {
