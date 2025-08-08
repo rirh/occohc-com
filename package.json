@@ -10,7 +10,8 @@
     "prepare": "husky",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts",
+    "init-db": "wrangler d1 execute inpuslin --local --file=./schema.sql"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",

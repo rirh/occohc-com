@@ -11,17 +11,7 @@ async function cartHandler(
   user: any,
 ): Promise<NextResponse> {
   try {
-    // Get database from environment - in Edge Runtime, DB is available in the global context
-    const database = (globalThis as any).DB || (process.env as any).DB;
-
-    if (!database) {
-      return createErrorResponse(
-        'Database not configured. Please set up Cloudflare D1 database.',
-        500,
-      );
-    }
-
-    const db = new DatabaseService(database);
+    const db = new DatabaseService();
 
     // Get cart items
     const cartItems = await db.getCartItems(user.id);

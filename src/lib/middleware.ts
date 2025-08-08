@@ -18,7 +18,6 @@ export async function getAuthenticatedUser(request: NextRequest) {
     // Verify token
     const payload = await verifyToken(token);
 
-    // Get database from environment - in Edge Runtime, DB is available in the global context
     const database = (globalThis as any).DB || (process.env as any).DB;
     if (!database) {
       throw new Error('Database not available');

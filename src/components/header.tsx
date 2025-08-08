@@ -113,7 +113,7 @@ export function Header() {
             </Button>
 
             {/* Wishlist */}
-            <Button
+            {/* <Button
               variant="ghost"
               size="icon"
               className="relative hidden sm:flex"
@@ -128,7 +128,7 @@ export function Header() {
                 </Badge>
               )}
               <span className="sr-only">Wishlist</span>
-            </Button>
+            </Button> */}
 
             {/* Shopping Cart */}
             <Button

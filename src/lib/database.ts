@@ -1,3 +1,5 @@
+import { getCloudflareContext } from '@opennextjs/cloudflare';
+
 import {
   CartItem,
   Order,
@@ -9,8 +11,10 @@ import {
 } from './types';
 
 export class DatabaseService {
-  constructor(private db: D1Database) {}
-
+  private db;
+  constructor() {
+    this.db = getCloudflareContext().env.DB;
+  }
   // User operations
   async createUser(
     userData: RegisterData & { id: string; password_hash: string },

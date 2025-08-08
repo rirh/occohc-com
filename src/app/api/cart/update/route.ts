@@ -22,17 +22,7 @@ async function updateCartHandler(
       return createErrorResponse('Valid product_id and quantity are required');
     }
 
-    // Get database from environment - in Edge Runtime, DB is available in the global context
-    const database = (globalThis as any).DB || (process.env as any).DB;
-
-    if (!database) {
-      return createErrorResponse(
-        'Database not configured. Please set up Cloudflare D1 database.',
-        500,
-      );
-    }
-
-    const db = new DatabaseService(database);
+    const db = new DatabaseService();
 
     if (quantity === 0) {
       // Remove item from cart
@@ -66,17 +56,7 @@ async function deleteCartItemHandler(
       return createErrorResponse('Product ID is required');
     }
 
-    // Get database from environment - in Edge Runtime, DB is available in the global context
-    const database = (globalThis as any).DB || (process.env as any).DB;
-
-    if (!database) {
-      return createErrorResponse(
-        'Database not configured. Please set up Cloudflare D1 database.',
-        500,
-      );
-    }
-
-    const db = new DatabaseService(database);
+    const db = new DatabaseService();
 
     // Remove item from cart
     await db.removeFromCart(user.id, product_id);

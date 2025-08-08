@@ -21,17 +21,7 @@ async function addToCartHandler(
       return createErrorResponse('Valid product_id and quantity are required');
     }
 
-    // Get database from environment - in Edge Runtime, DB is available in the global context
-    const database = (globalThis as any).DB || (process.env as any).DB;
-
-    if (!database) {
-      return createErrorResponse(
-        'Database not configured. Please set up Cloudflare D1 database.',
-        500,
-      );
-    }
-
-    const db = new DatabaseService(database);
+    const db = new DatabaseService();
 
     // Add item to cart
     const cartItem = await db.addToCart({

@@ -14,17 +14,7 @@ async function loginHandler(request: NextRequest): Promise<NextResponse> {
       return createErrorResponse('Email and password are required');
     }
 
-    // Get database from environment - in Edge Runtime, DB is available in the global context
-    const database = (globalThis as any).DB || (process.env as any).DB;
-
-    if (!database) {
-      return createErrorResponse(
-        'Database not configured. Please set up Cloudflare D1 database.',
-        500,
-      );
-    }
-
-    const db = new DatabaseService(database);
+    const db = new DatabaseService();
 
     // Get user with password
     const userWithPassword = await db.getUserWithPassword(email);
