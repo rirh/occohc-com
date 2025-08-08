@@ -107,10 +107,10 @@ export function Header() {
           {/* Right side actions */}
           <div className="flex flex-1 items-center justify-end space-x-2">
             {/* Search */}
-            <Button variant="ghost" size="icon" className="hidden md:flex">
+            {/* <Button variant="ghost" size="icon" className="hidden md:flex">
               <Search className="h-4 w-4" />
               <span className="sr-only">Search</span>
-            </Button>
+            </Button> */}
 
             {/* Wishlist */}
             {/* <Button

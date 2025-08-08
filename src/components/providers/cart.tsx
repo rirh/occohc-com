@@ -1,13 +1,14 @@
 'use client';
 
-import { CartItem } from '@/lib/types';
+import { CartProduct } from '@/lib/cart';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 import { useAuth } from './auth';
 
 interface CartContextType {
-  items: CartItem[];
+  items: CartProduct[];
   itemCount: number;
+  total: number;
   loading: boolean;
   addToCart: (productId: string, quantity: number) => Promise<boolean>;
   updateQuantity: (productId: string, quantity: number) => Promise<boolean>;
@@ -19,8 +20,9 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<CartProduct[]>([]);
   const [itemCount, setItemCount] = useState(0);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const { user } = useAuth();
 
@@ -42,6 +44,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         if (data.success) {
           setItems(data.data.items);
           setItemCount(data.data.itemCount);
+          setTotal(
+            data.data.items.reduce(
+              (acc: number, item: CartProduct) =>
+                acc + item.price * item.quantity,
+              0,
+            ),
+          );
         }
       }
     } catch (error) {
@@ -123,7 +132,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (response.ok) {
         const data = (await response.json()) as any;
         if (data.success) {
-          await refreshCart();
+          // Update local state
+          const newItems = items.filter((item) => item.id !== productId);
+          setItems(newItems);
+          setItemCount(newItems.reduce((acc, item) => acc + item.quantity, 0));
+          setTotal(
+            newItems.reduce((acc, item) => acc + item.price * item.quantity, 0),
+          );
           return true;
         }
       }
@@ -148,6 +163,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         if (data.success) {
           setItems([]);
           setItemCount(0);
+          setTotal(0);
           return true;
         }
       }
@@ -164,12 +180,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } else {
       setItems([]);
       setItemCount(0);
+      setTotal(0);
     }
   }, [user]);
 
   const value = {
     items,
     itemCount,
+    total,
     loading,
     addToCart,
     updateQuantity,

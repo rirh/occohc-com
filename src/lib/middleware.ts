@@ -18,12 +18,7 @@ export async function getAuthenticatedUser(request: NextRequest) {
     // Verify token
     const payload = await verifyToken(token);
 
-    const database = (globalThis as any).DB || (process.env as any).DB;
-    if (!database) {
-      throw new Error('Database not available');
-    }
-
-    const db = new DatabaseService(database);
+    const db = new DatabaseService();
     const user = await db.getUserById(payload.userId);
 
     return user;

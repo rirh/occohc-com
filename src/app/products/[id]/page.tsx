@@ -1,6 +1,7 @@
 'use client';
 
 import { AddToCartButton } from '@/components/cart/add-to-cart-button';
+import { useCart } from '@/components/providers/cart';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -35,7 +36,9 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { use, useState } from 'react';
+import { toast } from 'sonner';
 
 export default function ProductPage({
   params,
@@ -43,6 +46,8 @@ export default function ProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
+  const router = useRouter();
+  const { addToCart } = useCart();
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState('');
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -57,12 +62,19 @@ export default function ProductPage({
     .filter((p) => p.id !== product.id && p.type === product.type)
     .slice(0, 4);
 
-  const handleBuyNow = () => {
-    // Handle buy now logic - could redirect to checkout
-    console.log('Buy now:', {
-      product: product.id,
-      color: selectedColor,
-    });
+  const handleBuyNow = async () => {
+    // Add to cart and go to checkout
+    if (product.colors.length > 0 && !selectedColor) {
+      toast.error('Please select a color');
+      return;
+    }
+
+    const success = await addToCart(product.id.toString(), 1);
+    if (success) {
+      router.push('/checkout');
+    } else {
+      toast.error('Failed to add item to cart. Please try again.');
+    }
   };
 
   return (

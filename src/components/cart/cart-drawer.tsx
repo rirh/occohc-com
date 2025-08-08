@@ -48,7 +48,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
   const calculateTotal = () => {
     return items.reduce((total, item) => {
-      const product = getProductById(item.product_id);
+      const product = getProductById(item.id);
       return total + (product?.price || 0) * item.quantity;
     }, 0);
   };
@@ -95,10 +95,10 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
             ) : (
               <div className="space-y-4">
                 {items.map((item) => {
-                  const product = getProductById(item.product_id);
+                  const product = getProductById(item.id);
                   if (!product) return null;
 
-                  const isUpdating = updating === item.product_id;
+                  const isUpdating = updating === item.id;
 
                   return (
                     <Card key={item.id}>
@@ -128,7 +128,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                                   className="h-6 w-6 p-0"
                                   onClick={() =>
                                     handleUpdateQuantity(
-                                      item.product_id,
+                                      item.id,
                                       item.quantity - 1,
                                     )
                                   }
@@ -145,7 +145,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                                   className="h-6 w-6 p-0"
                                   onClick={() =>
                                     handleUpdateQuantity(
-                                      item.product_id,
+                                      item.id,
                                       item.quantity + 1,
                                     )
                                   }
@@ -158,9 +158,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                                 variant="ghost"
                                 size="sm"
                                 className="h-6 w-6 p-0 text-destructive hover:text-destructive"
-                                onClick={() =>
-                                  handleRemoveItem(item.product_id)
-                                }
+                                onClick={() => handleRemoveItem(item.id)}
                                 disabled={isUpdating}
                               >
                                 <Trash2 className="h-3 w-3" />
