@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { siteConfig } from '@/config/site';
 import { formatPrice } from '@/lib/utils';
 import type { AddressFormData } from '@/lib/validations/address';
 import { useRouter } from 'next/navigation';
@@ -61,7 +62,6 @@ export default function CheckoutPage() {
         <div>
           <Card className="p-6">
             <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
-
             <div className="space-y-4">
               {items.map((item) => (
                 <div key={item.id} className="flex justify-between">
@@ -95,10 +95,18 @@ export default function CheckoutPage() {
               Thank you for your order! To complete the payment, please contact
               us at:
               <div className="mt-4 p-4 bg-muted rounded-lg">
-                <p className="font-medium">support@inpuslin.com</p>
+                <p className="font-medium">{siteConfig.footer.contact.email}</p>
               </div>
               Please include your order details in the email. We will process
               your order once the payment is confirmed.
+              <br />
+              <br />
+              Payment and Purchase Declaration
+              <br />
+              To make a purchase and proceed with payment, please contact our
+              customer service team by email, providing the product model you
+              wish to purchase. We will offer personalized 1:1 assistance and
+              provide you with the relevant payment instructions.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
