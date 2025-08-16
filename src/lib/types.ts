@@ -95,3 +95,43 @@ export interface AuthResponse {
   token?: string;
   error?: string;
 }
+
+// Checkout types
+export interface PaymentInfo {
+  bankName: string;
+  bankAddress: string;
+  routingNumber: string;
+  swiftCode: string;
+  accountNumber: string;
+  accountType: string;
+  beneficiaryName: string;
+}
+
+export interface CheckoutConfig {
+  title: string;
+  billingSection: {
+    title: string;
+    submitButtonText: string;
+  };
+  orderSummary: {
+    title: string;
+    totalLabel: string;
+  };
+  contactDialog: {
+    title: string;
+    description: string;
+    paymentDeclaration: {
+      title: string;
+      content: string;
+    };
+    buttons: {
+      cancel: string;
+      confirm: string;
+    };
+  };
+  paymentInfo: PaymentInfo;
+  messages: {
+    success: string;
+    emptyCart: string;
+  };
+}

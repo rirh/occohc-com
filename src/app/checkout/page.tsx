@@ -23,13 +23,14 @@ export default function CheckoutPage() {
   const { items, total, clearCart } = useCart();
   const router = useRouter();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { checkout } = siteConfig;
 
   const handleCheckout = async (data: AddressFormData) => {
     setIsDialogOpen(true);
   };
 
   const handleConfirmContact = () => {
-    toast.success('Order request submitted successfully');
+    toast.success(checkout.messages.success);
     clearCart();
     router.push('/');
   };
@@ -41,7 +42,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-8">Checkout</h1>
+      <h1 className="text-3xl font-bold mb-8">{checkout.title}</h1>
 
       <div className="grid lg:grid-cols-2 gap-8">
         {/* Billing Information */}
@@ -51,7 +52,7 @@ export default function CheckoutPage() {
               onSubmit={handleCheckout}
               submitButton={
                 <Button type="submit" className="w-full" size="lg">
-                  Place Order
+                  {checkout.billingSection.submitButtonText}
                 </Button>
               }
             />
@@ -61,7 +62,9 @@ export default function CheckoutPage() {
         {/* Order Summary */}
         <div>
           <Card className="p-6">
-            <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
+            <h2 className="text-xl font-semibold mb-4">
+              {checkout.orderSummary.title}
+            </h2>
             <div className="space-y-4">
               {items.map((item) => (
                 <div key={item.id} className="flex justify-between">
@@ -77,7 +80,7 @@ export default function CheckoutPage() {
 
               <div className="border-t pt-4">
                 <div className="flex justify-between font-semibold text-lg">
-                  <span>Total</span>
+                  <span>{checkout.orderSummary.totalLabel}</span>
                   <span>{formatPrice(total)}</span>
                 </div>
               </div>
@@ -88,33 +91,72 @@ export default function CheckoutPage() {
 
       {/* Contact Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Contact for Payment</DialogTitle>
-            <DialogDescription>
-              Thank you for your order! To complete the payment, please contact
-              us at:
-              <div className="mt-4 p-4 bg-muted rounded-lg">
+            <DialogTitle>{checkout.contactDialog.title}</DialogTitle>
+            <DialogDescription className="space-y-4">
+              <p>{checkout.contactDialog.description}</p>
+
+              <div className="p-4 bg-muted rounded-lg">
                 <p className="font-medium">{siteConfig.footer.contact.email}</p>
               </div>
-              Please include your order details in the email. We will process
-              your order once the payment is confirmed.
-              <br />
-              <br />
-              Payment and Purchase Declaration
-              <br />
-              To make a purchase and proceed with payment, please contact our
-              customer service team by email, providing the product model you
-              wish to purchase. We will offer personalized 1:1 assistance and
-              provide you with the relevant payment instructions.
+
+              <p>
+                Please include your order details in the email. We will process
+                your order once the payment is confirmed.
+              </p>
+
+              <div className="border-t pt-4">
+                <h4 className="font-semibold mb-2">
+                  {checkout.contactDialog.paymentDeclaration.title}
+                </h4>
+                <p className="text-sm">
+                  {checkout.contactDialog.paymentDeclaration.content}
+                </p>
+              </div>
+
+              <div className="border-t pt-4">
+                <h4 className="font-semibold mb-2">
+                  Bank Transfer Information
+                </h4>
+                <div className="grid grid-cols-2 gap-2 text-sm">
+                  <div>
+                    <strong>Bank Name:</strong> {checkout.paymentInfo.bankName}
+                  </div>
+                  <div>
+                    <strong>Account Type:</strong>{' '}
+                    {checkout.paymentInfo.accountType}
+                  </div>
+                  <div>
+                    <strong>Routing (ABA):</strong>{' '}
+                    {checkout.paymentInfo.routingNumber}
+                  </div>
+                  <div>
+                    <strong>SWIFT Code:</strong>{' '}
+                    {checkout.paymentInfo.swiftCode}
+                  </div>
+                  <div className="col-span-2">
+                    <strong>Account Number:</strong>{' '}
+                    {checkout.paymentInfo.accountNumber}
+                  </div>
+                  <div className="col-span-2">
+                    <strong>Beneficiary Name:</strong>{' '}
+                    {checkout.paymentInfo.beneficiaryName}
+                  </div>
+                  <div className="col-span-2">
+                    <strong>Bank Address:</strong>{' '}
+                    {checkout.paymentInfo.bankAddress}
+                  </div>
+                </div>
+              </div>
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="secondary" onClick={() => setIsDialogOpen(false)}>
-              Cancel
+              {checkout.contactDialog.buttons.cancel}
             </Button>
             <Button onClick={handleConfirmContact}>
-              I&apos;ll Contact Support
+              {checkout.contactDialog.buttons.confirm}
             </Button>
           </DialogFooter>
         </DialogContent>

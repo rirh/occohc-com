@@ -481,5 +481,43 @@ export const siteConfig: SiteConfig = {
       verified: true,
     },
   ],
+  checkout: {
+    title: 'Checkout',
+    billingSection: {
+      title: 'Billing Information',
+      submitButtonText: 'Place Order',
+    },
+    orderSummary: {
+      title: 'Order Summary',
+      totalLabel: 'Total',
+    },
+    contactDialog: {
+      title: 'Contact for Payment',
+      description:
+        'Thank you for your order! To complete the payment, please contact us at:',
+      paymentDeclaration: {
+        title: 'Payment and Purchase Declaration',
+        content:
+          'To make a purchase and proceed with payment, please contact our customer service team by email, providing the product model you wish to purchase. We will offer personalized 1:1 assistance and provide you with the relevant payment instructions.',
+      },
+      buttons: {
+        cancel: 'Cancel',
+        confirm: "I'll Contact Support",
+      },
+    },
+    paymentInfo: {
+      bankName: 'Citibank',
+      bankAddress: '111 Wall Street New York, NY 10043 USA',
+      routingNumber: '031100209',
+      swiftCode: 'CITIUS33',
+      accountNumber: '70588110001288503',
+      accountType: 'CHECKING',
+      beneficiaryName: 'FARIZ ZEYNALOV',
+    },
+    messages: {
+      success: 'Order request submitted successfully',
+      emptyCart: 'Your cart is empty',
+    },
+  },
   lastUpdated: '2025-08-03T09:08:20Z',
 };
