@@ -155,33 +155,33 @@ export const siteConfig: SiteConfig = {
         {
           name: 'Facebook',
           icon: 'facebook',
-          url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
+          url: 'https://www.amazon.com/sp?seller=ANPT488AP8MIM',
         },
         {
           name: 'Instagram',
           icon: 'instagram',
-          url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
+          url: 'https://www.amazon.com/sp?seller=ANPT488AP8MIM',
         },
         {
           name: 'Twitter',
           icon: 'twitter',
-          url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
+          url: 'https://www.amazon.com/sp?seller=ANPT488AP8MIM',
         },
         {
           name: 'YouTube',
           icon: 'youtube',
-          url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
+          url: 'https://www.amazon.com/sp?seller=ANPT488AP8MIM',
         },
       ],
     },
     contact: {
       title: 'Contact Info',
       company: 'CORELIFT INC',
-      email: 'qishengchen11@gmail.com',
-      supportEmail: 'lxqvrhmdex3951@outlook.com',
+      email: 'quanmeiwang3@gmail.com',
+      supportEmail: 'quanmeiwang3@gmail.com',
       phone: '+1 (209) 717-7456',
-      address: '1416 Salem Ct, College Station, TX 77845, United States',
-      amazonStore: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
+      address: '1233 S 2ND ST ALHAMBRA 91801 CA US',
+      amazonStore: 'https://www.amazon.com/sp?seller=ANPT488AP8MIM',
     },
     newsletter: {
       title: 'Subscribe to Our Newsletter',
@@ -279,7 +279,7 @@ export const siteConfig: SiteConfig = {
     info: {
       headquarters: {
         title: 'Headquarters',
-        address: '1416 Salem Ct, College Station, TX 77845, United States',
+        address: '1233 S 2ND ST ALHAMBRA 91801 CA US',
         icon: 'map-pin',
       },
       phone: {
@@ -290,19 +290,19 @@ export const siteConfig: SiteConfig = {
       },
       email: {
         title: 'Order Inquiries',
-        address: 'qishengchen11@gmail.com',
+        address: 'quanmeiwang3@gmail.com',
         response: 'Response within 24 hours',
         icon: 'mail',
       },
       support: {
         title: 'Customer Support',
-        address: 'lxqvrhmdex3951@outlook.com',
+        address: 'quanmeiwang3@gmail.com',
         response: 'Response within 24 hours',
         icon: 'mail',
       },
       store: {
         title: 'Amazon Store',
-        url: 'https://www.amazon.com/sp?seller=A2KOUZVC6Q59DF',
+        url: 'https://www.amazon.com/sp?seller=ANPT488AP8MIM',
         description: 'Visit our official Amazon store',
         icon: 'external-link',
       },
